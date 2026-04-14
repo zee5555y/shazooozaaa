@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>عيد ميلاد خالتي 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial;
+    background: linear-gradient(270deg, #ff7eb3, #65d6ce, #ffd166);
+    background-size: 600% 600%;
+    animation: bgMove 10s infinite alternate;
+}
+
+@keyframes bgMove {
+    0% {background-position: left;}
+    100% {background-position: right;}
+}
+
+/* النص السينمائي */
+.introText {
+    position: absolute;
+    font-size: 80px;
+    font-weight: bold;
+    text-align: center;
+    color: white;
+    text-shadow: 
+        0 0 10px #fff,
+        0 0 20px #ff4d6d,
+        0 0 40px #ff4d6d;
+    animation: intro 4s ease forwards;
+}
+
+@keyframes intro {
+    0% {
+        transform: scale(0) rotate(0deg);
+        opacity: 0;
+    }
+    40% {
+        transform: scale(1.3) rotate(10deg);
+    }
+    70% {
+        transform: scale(1) rotate(-5deg);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 0;
+    }
+}
+
+/* الكارت */
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    animation: fadeIn 2s ease;
+    z-index: 2;
+}
+
+/* نيون */
+h1 {
+    color: #ff4d6d;
+    text-shadow: 0 0 10px #ff4d6d, 0 0 20px #ff99aa;
+}
+
+p {
+    font-size: 18px;
+    color: #333;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+/* اهتزاز */
+.shake {
+    animation: shake 0.3s;
+}
+@keyframes shake {
+    0% {transform: translateX(0);}
+    25% {transform: translateX(5px);}
+    50% {transform: translateX(-5px);}
+    75% {transform: translateX(5px);}
+    100% {transform: translateX(0);}
+}
+
+/* القلوب */
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: float 5s linear infinite;
+}
+@keyframes float {
+    0% {transform: translateY(0);}
+    100% {transform: translateY(-600px); opacity: 0;}
+}
+
+/* الكونفيتي */
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    animation: fall 4s linear infinite;
+}
+@keyframes fall {
+    0% {transform: translateY(-100px);}
+    100% {transform: translateY(100vh);}
+}
+
+/* أرقام 22 */
+.number {
+    position: absolute;
+    font-size: 40px;
+    font-weight: bold;
+    animation: floatNum 6s linear infinite;
+}
+@keyframes floatNum {
+    0% {transform: translateY(0) rotate(0deg);}
+    100% {transform: translateY(-600px) rotate(360deg); opacity: 0;}
+}
+
+/* ظهور */
+@keyframes fadeIn {
+    from {opacity: 0; transform: scale(0.8);}
+    to {opacity: 1;}
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- intro -->
+<div class="introText">22 💖 shazaaaa</div>
+
+<div class="card" id="card">
+    <h1>💖 إلى شذا 💖</h1>
+    <p>
+        كل سنة وانتي طيبة يا شذا 🎉<br>
+        يا أحلى خالتو في الدنيا 💻✨<br><br>
+        أتمنى لك نجاح وسعادة دايمًا 🌸
+    </p>
+
+    <button onclick="showMessage()">اضغطي هنا 💌</button>
+    <p id="extra"></p> 
+    <div id="fullMessage" class="fullMessage">
+    ✨ يا أحلى خالتو 💖<br><br>
+    ربنا يخليكي لينا دايمًا 🌸<br>
+    ويجعل حياتك كلها سعادة ونجاح 🎉<br><br>
+    22 💖 shazaaaa
+</div>
+</div>
+
+<!-- موسيقى -->
+<audio autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<script>
+
+// رسالة + اهتزاز
+function showMessage() {
+    let card = document.getElementById("card");
+    card.classList.add("shake");
+
+    setTimeout(() => card.classList.remove("shake"), 300);
+
+    document.getElementById("extra").innerHTML =
+        "✨ يا أحلى خالتو... ربنا يخليكي دايمًا منورة حياتنا 💖";
+}
+
+// قلوب
+setInterval(() => {
+    let h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "💖";
+    h.style.left = Math.random() * window.innerWidth + "px";
+    h.style.top = window.innerHeight + "px";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 5000);
+}, 300);
+
+// كونفيتي
+setInterval(() => {
+    let c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random() * window.innerWidth + "px";
+    c.style.background = `hsl(${Math.random()*360},100%,50%)`;
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 4000);
+}, 150);
+
+// أرقام 22
+setInterval(() => {
+    let n = document.createElement("div");
+    n.className = "number";
+    n.innerHTML = "22";
+    n.style.left = Math.random() * window.innerWidth + "px";
+    n.style.top = window.innerHeight + "px";
+    n.style.color = `hsl(${Math.random()*360},100%,50%)`;
+    document.body.appendChild(n);
+    setTimeout(() => n.remove(), 6000);
+}, 400);
+
+</script>
+
+</body>
+</html>
